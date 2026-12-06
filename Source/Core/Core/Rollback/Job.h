@@ -17,9 +17,14 @@
 #include <malloc.h>
 #define JOB_ALIGNED_ALLOC(align, size) _aligned_malloc((size), (align))
 #define JOB_ALIGNED_FREE(ptr) _aligned_free(ptr)
+#elif defined(__ANDROID__)
+#include <malloc.h>
+#define JOB_ALIGNED_ALLOC(align, size) \
+  ::memalign((align), (((size) + (align) - 1) / (align)) * (align))
+#define JOB_ALIGNED_FREE(ptr) ::free(ptr)
 #else
 /* C11 aligned_alloc wants size to be a multiple of the alignment (macOS enforces it). */
-#define JOB_ALIGNED_ALLOC(align, size)                                                           \
+#define JOB_ALIGNED_ALLOC(align, size) \
   ::aligned_alloc((align), (((size) + (align) - 1) / (align)) * (align))
 #define JOB_ALIGNED_FREE(ptr) ::free(ptr)
 #endif
