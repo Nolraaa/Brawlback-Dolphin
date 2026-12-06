@@ -36,7 +36,7 @@ jobs:
             "platforms;android-36" \
             "build-tools;37.0.0" \
             "ndk;30.0.15729638" \
-            "cmake;3.25.0"
+            "cmake;3.31.0"
 
       - name: Build ARM64 APK
         working-directory: Source/Android
