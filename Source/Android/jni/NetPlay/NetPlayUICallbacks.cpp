@@ -7,6 +7,7 @@
 
 #include "Common/TraversalClient.h"
 #include "Core/Boot/Boot.h"
+#include "Core/Config/NetplaySettings.h"
 #include "Core/Core.h"
 #include "Core/System.h"
 #include "NetPlayUICallbacks.h"
@@ -208,7 +209,7 @@ void NetPlayUICallbacks::OnPlayerDisconnect(const std::string&)
 {
 }
 
-void NetPlayUICallbacks::OnPadBufferChanged(u32 buffer)
+void NetPlayUICallbacks::OnMinimumPadBufferChanged(u32 buffer)
 {
   WithSession([&](JNIEnv* env, jobject session) {
     env->CallVoidMethod(session, IDCache::GetNetplayOnPadBufferChanged(),
@@ -301,6 +302,15 @@ void NetPlayUICallbacks::OnIndexAdded(bool, std::string)
 void NetPlayUICallbacks::OnIndexRefreshFailed(std::string)
 {
 }
+void NetPlayUICallbacks::OnPlayerPadBufferChanged(u32 buffer)
+{
+}
+
+bool NetPlayUICallbacks::IsSpectator()
+{
+  return Config::Get(Config::NETPLAY_SPECTATOR_MODE);
+}
+
 bool NetPlayUICallbacks::IsRecording()
 {
   return false;
