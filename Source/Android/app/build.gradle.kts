@@ -67,9 +67,12 @@ android {
         release {
             if (project.hasProperty("keystore")) {
                 signingConfig = signingConfigs.getByName("release")
+            } else {
+                signingConfig = signingConfigs.getByName("debug")
             }
 
             resValue("string", "app_name_suffixed", "Dolphin Emulator")
+            applicationIdSuffix = ".brawlback"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

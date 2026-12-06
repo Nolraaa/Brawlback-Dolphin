@@ -42,12 +42,12 @@ jobs:
         working-directory: Source/Android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Brawlback-Android-ARM64
-          path: Source/Android/app/build/outputs/apk/debug/*.apk
+          path: Source/Android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
